@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+from montecarlo.strategies import Strategy
+import montecarlo.helpers as jh
+from montecarlo import utils
+
+
+class TestOrderPriceCannotBeGreaterThanZero(Strategy):
+    def should_long(self) -> bool:
+        return self.price == 10
+
+    def go_long(self) -> None:
+        self.buy = 1, 0
+
+    def should_cancel_entry(self):
+        return False
